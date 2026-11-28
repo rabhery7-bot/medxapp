@@ -62,7 +62,7 @@
       font-weight: 600;
     }
 
-    /* Connexion Admin Uniquement (Pas d'inscription) */
+    /* Connexion Admin */
     .login-container {
       min-height: calc(100vh - 62px);
       display: flex;
@@ -113,10 +113,9 @@
     .btn-blue { background: #0284c7; color: #fff; width: 100%; padding: 11px; font-size: 0.92rem; }
     .btn-green { background: #16a34a; color: #fff; }
     .btn-red { background: #dc2626; color: #fff; }
-    .btn-amber { background: #d97706; color: #fff; }
     .btn-slate { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
 
-    /* Layout Dashboard */
+    /* Dashboard */
     .dashboard-shell { display: flex; min-height: calc(100vh - 62px); }
     .sidebar {
       width: 235px;
@@ -181,7 +180,7 @@
       background: #4ade80;
     }
 
-    /* Cartes Statistiques KPI */
+    /* Cartes Statistiques */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -202,7 +201,6 @@
     .kpi-num { font-size: 1.65rem; font-weight: 900; line-height: 1.1; }
     .kpi-label { font-size: 0.82rem; opacity: 0.95; margin-top: 2px; }
 
-    /* Grille Principale */
     .content-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 310px;
@@ -252,7 +250,6 @@
     .row-actions { display: flex; gap: 6px; align-items: center; }
     .days-select { width: auto; padding: 6px 8px; font-size: 0.78rem; }
 
-    /* Barres de statistiques visuelles */
     .stat-bar-group { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
     .stat-bar-label { display: flex; justify-content: space-between; font-size: 0.8rem; color: #cbd5e1; margin-bottom: 4px; }
     .stat-track { width: 100%; height: 9px; background: #091528; border-radius: 999px; overflow: hidden; }
@@ -285,18 +282,18 @@
     </div>
   </div>
 
-  <!-- 1. CONNEXION RÉSERVÉE UNIQUEMENT À L'ADMINISTRATEUR (AUCUNE INSCRIPTION PUBLIQUE) -->
+  <!-- 1. CONNEXION RÉSERVÉE À L'ADMINISTRATEUR (rabherilala@gmail.com / Herilala@11) -->
   <div id="admin-login-view" class="login-container">
     <div class="login-box">
       <h1><i class="fa-solid fa-shield-halved" style="color:#38bdf8;"></i> Espace Administrateur</h1>
-      <p>Connexion strictement réservée à l'administrateur MedX (<code>rabherilala@gmail.com</code>).</p>
+      <p>Connexion strictement réservée à l'administrateur MedX.</p>
       <div id="login-error" class="alert alert-err hidden"></div>
       <form id="admin-login-form">
         <label for="admin-email">Gmail Administrateur</label>
         <input id="admin-email" type="email" value="rabherilala@gmail.com" required />
 
         <label for="admin-password">Mot de passe</label>
-        <input id="admin-password" type="password" placeholder="Entrez le mot de passe administrateur" required />
+        <input id="admin-password" type="password" placeholder="Entrez votre mot de passe" required />
 
         <button class="btn-blue" type="submit">
           <i class="fa-solid fa-lock-open"></i> Ouvrir le tableau de bord MedX Admin
@@ -333,9 +330,9 @@
         </div>
         <div style="display:flex; align-items:center; gap:12px;">
           <button id="seed-demo-btn" class="btn-slate" style="font-size:0.78rem; padding:7px 10px;" type="button">
-            <i class="fa-solid fa-database"></i> Réinitialiser la liste des étudiants
+            <i class="fa-solid fa-database"></i> Réinitialiser la liste
           </button>
-          <span class="online-dot">Connecté à MedX</span>
+          <span id="sync-status-label" class="online-dot">Connecté à MedX</span>
         </div>
       </div>
 
@@ -380,7 +377,7 @@
       </div>
 
       <div class="content-grid">
-        <!-- COLONNE GAUCHE : LISTE DES ÉTUDIANTS MEDX -->
+        <!-- LISTE DES ÉTUDIANTS MEDX -->
         <div>
           <div class="card">
             <h3 style="font-size:1rem; margin-bottom:12px;">
@@ -439,14 +436,14 @@
           </div>
         </div>
 
-        <!-- COLONNE DROITE : ESPACE RÉSERVÉ AJOUT NOUVEL ÉTUDIANT -->
+        <!-- ESPACE RÉSERVÉ AJOUT NOUVEL ÉTUDIANT -->
         <div>
           <div class="card" style="border-color:#0284c7;">
             <h3 style="font-size:1rem; margin-bottom:6px; color:#38bdf8;">
               <i class="fa-solid fa-user-plus"></i> Espace réservé : Nouvel étudiant
             </h3>
             <p style="font-size:0.8rem; color:#94a3b8; margin-bottom:14px;">
-              Ajoutez manuellement un nouvel étudiant et définissez son forfait initial pour lui autoriser l'accès à MedX.
+              Ajoutez manuellement un nouvel étudiant et définissez son forfait pour lui autoriser l'accès à MedX.
             </p>
 
             <form id="add-student-form">
@@ -470,13 +467,6 @@
               </button>
             </form>
           </div>
-
-          <div class="card">
-            <h4 style="font-size:0.9rem; margin-bottom:8px;"><i class="fa-solid fa-link" style="color:#38bdf8;"></i> État de la liaison MedX</h4>
-            <p style="font-size:0.8rem; color:#94a3b8; line-height:1.45;">
-              Tout étudiant marqué <strong>Bloqué</strong> ou <strong>Expiré</strong> ici est automatiquement bloqué à l'ouverture de <strong>MedX</strong> tant que vous n'avez pas validé son paiement.
-            </p>
-          </div>
         </div>
       </div>
     </main>
@@ -484,12 +474,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getAuth,
-      signInWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore,
       collection,
@@ -502,7 +487,13 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // =========================================================================
-    // 1. CLÉS FIREBASE PARTAGÉES ENTRE MEDX ADMIN ET L'APPLICATION MEDX
+    // IDENTIFIANTS ADMINISTRATEUR
+    // =========================================================================
+    const ADMIN_EMAIL = "rabherilala@gmail.com";
+    const ADMIN_PASSWORD = "Herilala@11";
+
+    // =========================================================================
+    // CLÉS FIREBASE PARTAGÉES AVEC L'APPLICATION MEDX
     // =========================================================================
     const firebaseConfig = {
       apiKey: "VOTRE_CLE_API_FIREBASE",
@@ -513,9 +504,18 @@
       appId: "VOTRE_APP_ID"
     };
 
-    const ADMIN_EMAIL = "rabherilala@gmail.com";
+    const isFirebaseConfigured = firebaseConfig.apiKey !== "VOTRE_CLE_API_FIREBASE";
 
-    // Liste initiale des étudiants MedX avec leurs Gmail
+    let app = null;
+    let auth = null;
+    let db = null;
+
+    if (isFirebaseConfigured) {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+    }
+
     const INITIAL_MEDX_STUDENTS = [
       { id: "MX001", fullName: "RABIBISOA Herilala", email: "rabibisoa.herilala@gmail.com", planDays: 365, daysOffset: 365, blocked: false },
       { id: "MX002", fullName: "ANDRIANINA Tsiry", email: "tsiry.andrianina@gmail.com", planDays: 30, daysOffset: 24, blocked: false },
@@ -529,9 +529,8 @@
       { id: "MX010", fullName: "RAJAONARIVELO Sitraka", email: "sitraka.rajaona@gmail.com", planDays: 0, daysOffset: -1, blocked: true }
     ];
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+    const LOCAL_KEY = "medx_admin_students_db";
+    const SESSION_KEY = "medx_admin_logged_in";
 
     const loginView = document.getElementById("admin-login-view");
     const dashView = document.getElementById("admin-dashboard-view");
@@ -557,14 +556,11 @@
       return "actif";
     }
 
-    async function seedInitialStudentsIfEmpty(force = false) {
-      const colRef = collection(db, "medx_students");
-      const snap = await getDocs(colRef);
-      if (!force && !snap.empty) return;
-
-      for (const st of INITIAL_MEDX_STUDENTS) {
+    function buildDefaultList() {
+      return INITIAL_MEDX_STUDENTS.map((st) => {
         const expDate = new Date(Date.now() + st.daysOffset * 24 * 60 * 60 * 1000).toISOString();
-        await setDoc(doc(db, "medx_students", st.id), {
+        return {
+          id: st.id,
           studentCode: st.id,
           fullName: st.fullName,
           email: st.email.toLowerCase(),
@@ -573,9 +569,40 @@
           planDays: st.planDays,
           expiresAt: st.planDays > 0 ? expDate : null,
           updatedAt: new Date().toISOString()
-        });
+        };
+      });
+    }
+
+    function loadLocalStudents(forceReset = false) {
+      if (forceReset || !localStorage.getItem(LOCAL_KEY)) {
+        const defaults = buildDefaultList();
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(defaults));
       }
-      if (force) showToast("Liste des étudiants MedX initialisée avec succès.");
+      allStudents = JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
+      renderStats(allStudents);
+      renderTable();
+    }
+
+    function saveLocalStudents() {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(allStudents));
+      renderStats(allStudents);
+      renderTable();
+    }
+
+    async function seedCloudStudents(force = false) {
+      if (!isFirebaseConfigured) {
+        loadLocalStudents(force);
+        if (force) showToast("Liste des étudiants réinitialisée.");
+        return;
+      }
+      const colRef = collection(db, "medx_students");
+      const snap = await getDocs(colRef);
+      if (!force && !snap.empty) return;
+
+      for (const item of buildDefaultList()) {
+        await setDoc(doc(db, "medx_students", item.id), item);
+      }
+      if (force) showToast("Liste cloud des étudiants MedX réinitialisée.");
     }
 
     function renderStats(students) {
@@ -678,28 +705,50 @@
       if (act === "activate") {
         const days = Number(document.getElementById("days-" + id).value || 30);
         const expiresAt = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
-        await updateDoc(doc(db, "medx_students", id), {
-          subscriptionActive: true,
-          blocked: false,
-          planDays: days,
-          expiresAt: expiresAt,
-          updatedAt: new Date().toISOString()
-        });
+
+        if (isFirebaseConfigured) {
+          await updateDoc(doc(db, "medx_students", id), {
+            subscriptionActive: true,
+            blocked: false,
+            planDays: days,
+            expiresAt: expiresAt,
+            updatedAt: new Date().toISOString()
+          });
+        } else {
+          const idx = allStudents.findIndex((x) => x.id === id);
+          if (idx !== -1) {
+            allStudents[idx] = { ...allStudents[idx], subscriptionActive: true, blocked: false, planDays: days, expiresAt };
+            saveLocalStudents();
+          }
+        }
         showToast(`Accès MedX activé (${days} jours) pour ${id}.`);
       } else if (act === "block") {
-        await updateDoc(doc(db, "medx_students", id), {
-          subscriptionActive: false,
-          blocked: true,
-          updatedAt: new Date().toISOString()
-        });
+        if (isFirebaseConfigured) {
+          await updateDoc(doc(db, "medx_students", id), {
+            subscriptionActive: false,
+            blocked: true,
+            updatedAt: new Date().toISOString()
+          });
+        } else {
+          const idx = allStudents.findIndex((x) => x.id === id);
+          if (idx !== -1) {
+            allStudents[idx] = { ...allStudents[idx], subscriptionActive: false, blocked: true };
+            saveLocalStudents();
+          }
+        }
         showToast(`Étudiant ${id} bloqué : accès coupé dans MedX.`);
       } else if (act === "delete") {
-        await deleteDoc(doc(db, "medx_students", id));
+        if (isFirebaseConfigured) {
+          await deleteDoc(doc(db, "medx_students", id));
+        } else {
+          allStudents = allStudents.filter((x) => x.id !== id);
+          saveLocalStudents();
+        }
         showToast(`Étudiant ${id} supprimé.`);
       }
     });
 
-    // Espace réservé : Ajout d'un nouvel étudiant
+    // Ajout d'un nouvel étudiant
     document.getElementById("add-student-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("new-st-name").value.trim();
@@ -718,7 +767,8 @@
         ? new Date(Date.now() + planDays * 24 * 60 * 60 * 1000).toISOString()
         : null;
 
-      await setDoc(doc(db, "medx_students", code), {
+      const newStudent = {
+        id: code,
         studentCode: code,
         fullName: name,
         email: email,
@@ -727,13 +777,20 @@
         planDays: planDays,
         expiresAt: expiresAt,
         updatedAt: new Date().toISOString()
-      });
+      };
+
+      if (isFirebaseConfigured) {
+        await setDoc(doc(db, "medx_students", code), newStudent);
+      } else {
+        allStudents.push(newStudent);
+        saveLocalStudents();
+      }
 
       document.getElementById("add-student-form").reset();
       showToast(`Nouvel étudiant ${name} (${code}) ajouté à MedX.`);
     });
 
-    document.getElementById("seed-demo-btn").addEventListener("click", () => seedInitialStudentsIfEmpty(true));
+    document.getElementById("seed-demo-btn").addEventListener("click", () => seedCloudStudents(true));
     searchInput.addEventListener("input", renderTable);
     statusFilter.addEventListener("change", renderTable);
 
@@ -746,61 +803,72 @@
       });
     });
 
-    // Connexion Administrateur uniquement
+    async function openAdminDashboard() {
+      sessionStorage.setItem(SESSION_KEY, "true");
+      loginView.classList.add("hidden");
+      dashView.classList.remove("hidden");
+      headerControls.classList.remove("hidden");
+      document.getElementById("admin-email-label").textContent = ADMIN_EMAIL;
+
+      if (isFirebaseConfigured) {
+        document.getElementById("sync-status-label").textContent = "Synchronisé Cloud Firebase";
+        await seedCloudStudents(false);
+        if (unsubscribeStudents) unsubscribeStudents();
+        unsubscribeStudents = onSnapshot(collection(db, "medx_students"), (snap) => {
+          allStudents = [];
+          snap.forEach((d) => allStudents.push({ id: d.id, ...d.data() }));
+          allStudents.sort((a, b) => (a.studentCode || a.id).localeCompare(b.studentCode || b.id));
+          renderStats(allStudents);
+          renderTable();
+        });
+      } else {
+        document.getElementById("sync-status-label").textContent = "Mode Local (Ajoutez vos clés Firebase pour la synchro en ligne)";
+        loadLocalStudents(false);
+      }
+    }
+
+    // Connexion Administrateur : rabherilala@gmail.com / Herilala@11
     document.getElementById("admin-login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       loginError.classList.add("hidden");
 
       const email = document.getElementById("admin-email").value.trim().toLowerCase();
-      const password = document.getElementById("admin-password").value;
+      const password = document.getElementById("admin-password").value.trim();
 
-      if (email !== ADMIN_EMAIL) {
-        loginError.textContent = "Accès refusé : seul rabherilala@gmail.com peut administrer MedX.";
+      if (email !== ADMIN_EMAIL || password !== ADMIN_PASSWORD) {
+        loginError.textContent = "Gmail ou mot de passe administrateur incorrect.";
         loginError.classList.remove("hidden");
         return;
       }
 
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-      } catch (err) {
-        loginError.textContent = "Mot de passe administrateur incorrect.";
-        loginError.classList.remove("hidden");
+      if (isFirebaseConfigured && auth) {
+        try {
+          await signInWithEmailAndPassword(auth, email, password);
+        } catch (err) {
+          console.warn("Connexion Firebase Auth non initialisée, ouverture directe :", err.message);
+        }
       }
+
+      await openAdminDashboard();
     });
 
     async function logoutAdmin() {
+      sessionStorage.removeItem(SESSION_KEY);
       if (unsubscribeStudents) unsubscribeStudents();
-      await signOut(auth);
+      if (isFirebaseConfigured && auth) {
+        try { await signOut(auth); } catch (e) {}
+      }
+      dashView.classList.add("hidden");
+      headerControls.classList.add("hidden");
+      loginView.classList.remove("hidden");
     }
+
     document.getElementById("top-logout-btn").addEventListener("click", logoutAdmin);
     document.getElementById("side-logout-btn").addEventListener("click", logoutAdmin);
 
-    function startStudentsSync() {
-      unsubscribeStudents = onSnapshot(collection(db, "medx_students"), (snap) => {
-        allStudents = [];
-        snap.forEach((d) => allStudents.push({ id: d.id, ...d.data() }));
-        allStudents.sort((a, b) => (a.studentCode || a.id).localeCompare(b.studentCode || b.id));
-        renderStats(allStudents);
-        renderTable();
-      });
+    if (sessionStorage.getItem(SESSION_KEY) === "true") {
+      openAdminDashboard();
     }
-
-    onAuthStateChanged(auth, async (user) => {
-      if (user && (user.email || "").toLowerCase() === ADMIN_EMAIL) {
-        loginView.classList.add("hidden");
-        dashView.classList.remove("hidden");
-        headerControls.classList.remove("hidden");
-        document.getElementById("admin-email-label").textContent = user.email;
-        await seedInitialStudentsIfEmpty(false);
-        startStudentsSync();
-      } else {
-        if (user) await signOut(auth);
-        if (unsubscribeStudents) unsubscribeStudents();
-        dashView.classList.add("hidden");
-        headerControls.classList.add("hidden");
-        loginView.classList.remove("hidden");
-      }
-    });
   </script>
 </body>
 </html>
