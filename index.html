@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MedX Admin — Contrôle des Utilisateurs & Abonnements</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>MedX Admin — Contrôle des Étudiants & Abonnements</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     * {
@@ -19,7 +19,7 @@
     }
     .hidden { display: none !important; }
 
-    /* Top Banner MedX */
+    /* Top Bar */
     .top-brand-bar {
       background: linear-gradient(90deg, #071a38 0%, #0b2c5d 50%, #071a38 100%);
       border-bottom: 1px solid rgba(56, 189, 248, 0.25);
@@ -30,11 +30,7 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .brand-logo {
       font-size: 1.5rem;
       font-weight: 900;
@@ -55,14 +51,20 @@
       align-items: center;
       gap: 6px;
     }
-    .brand-tagline {
-      font-size: 0.82rem;
-      color: #bae6fd;
+    .app-link-pill {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      text-decoration: none;
+      font-weight: 600;
     }
 
-    /* Connexion Admin */
+    /* Connexion Admin Uniquement (Pas d'inscription) */
     .login-container {
-      min-height: calc(100vh - 60px);
+      min-height: calc(100vh - 62px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -78,23 +80,10 @@
       padding: 26px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
     }
-    .login-box h1 {
-      font-size: 1.35rem;
-      margin-bottom: 6px;
-      color: #ffffff;
-    }
-    .login-box p {
-      font-size: 0.86rem;
-      color: #94a3b8;
-      margin-bottom: 20px;
-    }
-    label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-bottom: 6px;
-    }
+    .login-box h1 { font-size: 1.35rem; margin-bottom: 6px; color: #ffffff; }
+    .login-box p { font-size: 0.85rem; color: #94a3b8; margin-bottom: 20px; }
+
+    label { display: block; font-size: 0.83rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
     input, select {
       width: 100%;
       padding: 10px 12px;
@@ -105,12 +94,8 @@
       font-size: 0.9rem;
     }
     input { margin-bottom: 14px; }
-    input:focus, select:focus {
-      outline: none;
-      border-color: #38bdf8;
-    }
+    input:focus, select:focus { outline: none; border-color: #38bdf8; }
 
-    /* Boutons */
     button {
       border: none;
       border-radius: 9px;
@@ -128,15 +113,13 @@
     .btn-blue { background: #0284c7; color: #fff; width: 100%; padding: 11px; font-size: 0.92rem; }
     .btn-green { background: #16a34a; color: #fff; }
     .btn-red { background: #dc2626; color: #fff; }
+    .btn-amber { background: #d97706; color: #fff; }
     .btn-slate { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
 
     /* Layout Dashboard */
-    .dashboard-shell {
-      display: flex;
-      min-height: calc(100vh - 60px);
-    }
+    .dashboard-shell { display: flex; min-height: calc(100vh - 62px); }
     .sidebar {
-      width: 230px;
+      width: 235px;
       background: #0b182e;
       border-right: 1px solid #1b3259;
       padding: 18px 12px;
@@ -155,16 +138,9 @@
       border-radius: 10px;
       font-weight: 600;
     }
-    .nav-btn.active, .nav-btn:hover {
-      background: #0284c7;
-      color: #ffffff;
-    }
-    .main-panel {
-      flex: 1;
-      padding: 20px;
-      background: #0d1b32;
-      overflow-x: hidden;
-    }
+    .nav-btn.active, .nav-btn:hover { background: #0284c7; color: #ffffff; }
+
+    .main-panel { flex: 1; padding: 20px; background: #0d1b32; overflow-x: hidden; }
     .welcome-strip {
       background: #122544;
       border: 1px solid #1f3d6e;
@@ -205,10 +181,10 @@
       background: #4ade80;
     }
 
-    /* 4 Cartes KPI */
+    /* Cartes Statistiques KPI */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px;
       margin-bottom: 20px;
     }
@@ -226,14 +202,14 @@
     .kpi-num { font-size: 1.65rem; font-weight: 900; line-height: 1.1; }
     .kpi-label { font-size: 0.82rem; opacity: 0.95; margin-top: 2px; }
 
-    /* Grille Principale : Table + Actions Rapides */
+    /* Grille Principale */
     .content-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 260px;
+      grid-template-columns: minmax(0, 1fr) 310px;
       gap: 16px;
       align-items: start;
     }
-    @media (max-width: 900px) {
+    @media (max-width: 980px) {
       .content-grid { grid-template-columns: 1fr; }
       .sidebar { display: none; }
     }
@@ -242,14 +218,7 @@
       border: 1px solid #1f3d6e;
       border-radius: 14px;
       padding: 16px;
-    }
-    .card-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     .toolbar-row {
       display: flex;
@@ -258,7 +227,7 @@
       flex-wrap: wrap;
     }
     .toolbar-row input { flex: 1; min-width: 180px; margin-bottom: 0; }
-    .toolbar-row select { width: 170px; }
+    .toolbar-row select { width: 165px; }
 
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; }
@@ -266,14 +235,10 @@
       padding: 10px 8px;
       text-align: left;
       border-bottom: 1px solid #1e3a66;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       white-space: nowrap;
     }
-    th {
-      color: #93c5fd;
-      font-weight: 700;
-      background: #0d1c35;
-    }
+    th { color: #93c5fd; font-weight: 700; background: #0d1c35; }
     .status-badge {
       padding: 3px 9px;
       border-radius: 999px;
@@ -287,43 +252,13 @@
     .row-actions { display: flex; gap: 6px; align-items: center; }
     .days-select { width: auto; padding: 6px 8px; font-size: 0.78rem; }
 
-    /* Actions rapides */
-    .quick-actions { display: flex; flex-direction: column; gap: 10px; }
-    .qa-btn { width: 100%; justify-content: flex-start; padding: 11px 13px; font-size: 0.86rem; }
-    .qa-amber { background: #d97706; color: #fff; }
+    /* Barres de statistiques visuelles */
+    .stat-bar-group { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .stat-bar-label { display: flex; justify-content: space-between; font-size: 0.8rem; color: #cbd5e1; margin-bottom: 4px; }
+    .stat-track { width: 100%; height: 9px; background: #091528; border-radius: 999px; overflow: hidden; }
+    .stat-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
 
-    /* Aperçu Mobile Accès Suspendu */
-    .mobile-preview-card {
-      margin-top: 16px;
-      background: #0b182e;
-      border: 1px solid #1f3d6e;
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-    }
-    .phone-frame {
-      background: #0f172a;
-      border: 2px solid #38bdf8;
-      border-radius: 18px;
-      padding: 14px;
-      margin-top: 10px;
-    }
-    .suspended-box {
-      background: #fee2e2;
-      color: #991b1b;
-      border-radius: 10px;
-      padding: 12px;
-      margin: 10px 0;
-    }
-    .suspended-box h4 { font-size: 0.95rem; margin-bottom: 4px; }
-    .suspended-box p { font-size: 0.76rem; }
-
-    .alert {
-      padding: 10px 12px;
-      border-radius: 9px;
-      font-size: 0.84rem;
-      margin-bottom: 12px;
-    }
+    .alert { padding: 10px 12px; border-radius: 9px; font-size: 0.84rem; margin-bottom: 12px; }
     .alert-err { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid #ef4444; }
     .alert-ok { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid #22c55e; }
   </style>
@@ -338,7 +273,9 @@
         <span>Med<span class="x">X</span></span>
       </div>
       <div class="admin-pill"><i class="fa-solid fa-crown"></i> MedX Admin</div>
-      <span class="brand-tagline">Gérez vos utilisateurs, abonnements et accès en toute simplicité !</span>
+      <a class="app-link-pill" href="https://rabhery7-bot.github.io/Med-X-/" target="_blank" rel="noopener">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i> Ouvrir l'application MedX
+      </a>
     </div>
     <div id="header-admin-controls" class="hidden" style="display:flex; align-items:center; gap:10px;">
       <span id="admin-email-label" style="font-size:0.82rem; color:#cbd5e1;"></span>
@@ -348,35 +285,35 @@
     </div>
   </div>
 
-  <!-- 1. CONNEXION RÉSERVÉE À L'ADMINISTRATEUR -->
+  <!-- 1. CONNEXION RÉSERVÉE UNIQUEMENT À L'ADMINISTRATEUR (AUCUNE INSCRIPTION PUBLIQUE) -->
   <div id="admin-login-view" class="login-container">
     <div class="login-box">
-      <h1>Connexion Administrateur</h1>
-      <p>Accès réservé à l'administrateur de MedX pour contrôler les étudiants et leurs abonnements.</p>
+      <h1><i class="fa-solid fa-shield-halved" style="color:#38bdf8;"></i> Espace Administrateur</h1>
+      <p>Connexion strictement réservée à l'administrateur MedX (<code>rabherilala@gmail.com</code>).</p>
       <div id="login-error" class="alert alert-err hidden"></div>
       <form id="admin-login-form">
-        <label for="admin-email">Email Administrateur</label>
-        <input id="admin-email" type="email" placeholder="admin@gmail.com" required />
+        <label for="admin-email">Gmail Administrateur</label>
+        <input id="admin-email" type="email" value="rabherilala@gmail.com" required />
 
         <label for="admin-password">Mot de passe</label>
-        <input id="admin-password" type="password" placeholder="Mot de passe administrateur" required />
+        <input id="admin-password" type="password" placeholder="Entrez le mot de passe administrateur" required />
 
         <button class="btn-blue" type="submit">
-          <i class="fa-solid fa-lock-open"></i> Se connecter à MedX Admin
+          <i class="fa-solid fa-lock-open"></i> Ouvrir le tableau de bord MedX Admin
         </button>
       </form>
     </div>
   </div>
 
-  <!-- 2. TABLEAU DE BORD MEDX ADMIN -->
+  <!-- 2. TABLEAU DE BORD & CONTRÔLE DES ÉTUDIANTS -->
   <div id="admin-dashboard-view" class="dashboard-shell hidden">
     <aside class="sidebar">
       <ul class="nav-list">
-        <li><button class="nav-btn active" data-filter="all" type="button"><i class="fa-solid fa-house"></i> Tableau de bord</button></li>
-        <li><button class="nav-btn" data-filter="all" type="button"><i class="fa-solid fa-users"></i> Utilisateurs</button></li>
-        <li><button class="nav-btn" data-filter="actif" type="button"><i class="fa-solid fa-calendar-check"></i> Abonnements actifs</button></li>
-        <li><button class="nav-btn" data-filter="expire" type="button"><i class="fa-solid fa-clock"></i> Expirés</button></li>
-        <li><button class="nav-btn" data-filter="bloque" type="button"><i class="fa-solid fa-ban"></i> Blocages</button></li>
+        <li><button class="nav-btn active" data-filter="all" type="button"><i class="fa-solid fa-chart-line"></i> Tableau de bord</button></li>
+        <li><button class="nav-btn" data-filter="all" type="button"><i class="fa-solid fa-users"></i> Tous les étudiants</button></li>
+        <li><button class="nav-btn" data-filter="actif" type="button"><i class="fa-solid fa-circle-check"></i> Abonnements actifs</button></li>
+        <li><button class="nav-btn" data-filter="expire" type="button"><i class="fa-solid fa-hourglass-end"></i> Expirés</button></li>
+        <li><button class="nav-btn" data-filter="bloque" type="button"><i class="fa-solid fa-ban"></i> Bloqués (Non payés)</button></li>
       </ul>
       <button id="side-logout-btn" class="btn-slate" type="button">
         <i class="fa-solid fa-right-from-bracket"></i> Déconnexion
@@ -388,23 +325,28 @@
 
       <div class="welcome-strip">
         <div class="welcome-user">
-          <div class="avatar-circle"><i class="fa-solid fa-user-shield"></i></div>
+          <div class="avatar-circle"><i class="fa-solid fa-user-doctor"></i></div>
           <div>
-            <h2 style="font-size:1.05rem;">Bonjour, Admin !</h2>
-            <p style="font-size:0.8rem; color:#94a3b8;">Contrôle en temps réel des accès étudiants MedX</p>
+            <h2 style="font-size:1.05rem;">Bonjour, Dr RABIBISOA (Admin)</h2>
+            <p style="font-size:0.8rem; color:#94a3b8;">Synchronisé avec <strong>https://rabhery7-bot.github.io/Med-X-/</strong></p>
           </div>
         </div>
-        <span class="online-dot">En ligne</span>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button id="seed-demo-btn" class="btn-slate" style="font-size:0.78rem; padding:7px 10px;" type="button">
+            <i class="fa-solid fa-database"></i> Réinitialiser la liste des étudiants
+          </button>
+          <span class="online-dot">Connecté à MedX</span>
+        </div>
       </div>
 
-      <!-- STATISTIQUES -->
+      <!-- STATISTIQUES KPI -->
       <div class="kpi-grid">
         <div class="kpi-card kpi-total">
           <div class="kpi-top">
             <i class="fa-solid fa-users" style="font-size:1.4rem;"></i>
             <div>
               <div id="kpi-total" class="kpi-num">0</div>
-              <div class="kpi-label">Utilisateurs totaux</div>
+              <div class="kpi-label">Étudiants enregistrés</div>
             </div>
           </div>
         </div>
@@ -419,7 +361,7 @@
         </div>
         <div class="kpi-card kpi-expired">
           <div class="kpi-top">
-            <i class="fa-solid fa-hourglass-end" style="font-size:1.4rem;"></i>
+            <i class="fa-solid fa-clock" style="font-size:1.4rem;"></i>
             <div>
               <div id="kpi-expired" class="kpi-num">0</div>
               <div class="kpi-label">Abonnements expirés</div>
@@ -431,80 +373,109 @@
             <i class="fa-solid fa-ban" style="font-size:1.4rem;"></i>
             <div>
               <div id="kpi-blocked" class="kpi-num">0</div>
-              <div class="kpi-label">Comptes bloqués</div>
+              <div class="kpi-label">Bloqués (Non payés)</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- LISTE DES ÉTUDIANTS + ACTIONS RAPIDES -->
       <div class="content-grid">
-        <div class="card">
-          <div class="card-header-row">
-            <h3 style="font-size:1rem;"><i class="fa-solid fa-user-graduate"></i> Liste des étudiants</h3>
+        <!-- COLONNE GAUCHE : LISTE DES ÉTUDIANTS MEDX -->
+        <div>
+          <div class="card">
+            <h3 style="font-size:1rem; margin-bottom:12px;">
+              <i class="fa-solid fa-user-graduate" style="color:#38bdf8;"></i> Liste des étudiants MedX & Contrôle d'accès
+            </h3>
+
+            <div class="toolbar-row">
+              <input id="search-input" type="text" placeholder="Rechercher par nom, ID (MX...) ou Gmail..." />
+              <select id="status-filter">
+                <option value="all">Tous les statuts</option>
+                <option value="actif">Actif (Autorisé)</option>
+                <option value="expire">Expiré (Bloqué)</option>
+                <option value="bloque">Non payé / Bloqué</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Étudiant</th>
+                    <th>Gmail</th>
+                    <th>Statut</th>
+                    <th>Forfait</th>
+                    <th>Expiration</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="students-table-body">
+                  <tr><td colspan="7">Chargement des étudiants...</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <div class="toolbar-row">
-            <input id="search-input" type="text" placeholder="Rechercher un étudiant ou Gmail..." />
-            <select id="status-filter">
-              <option value="all">Tous</option>
-              <option value="actif">Actif</option>
-              <option value="expire">Expiré</option>
-              <option value="bloque">Bloqué</option>
-            </select>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Nom / Gmail</th>
-                  <th>Statut</th>
-                  <th>Durée</th>
-                  <th>Expiration</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="students-table-body">
-                <tr><td colspan="5">Chargement des étudiants...</td></tr>
-              </tbody>
-            </table>
+          <!-- STATISTIQUES DÉTAILLÉES -->
+          <div class="card">
+            <h3 style="font-size:0.98rem; margin-bottom:6px;">
+              <i class="fa-solid fa-chart-pie" style="color:#38bdf8;"></i> Statistiques des abonnements MedX
+            </h3>
+            <div class="stat-bar-group">
+              <div>
+                <div class="stat-bar-label"><span>Étudiants actifs (accès autorisé)</span><strong id="pct-active">0%</strong></div>
+                <div class="stat-track"><div id="bar-active" class="stat-fill" style="width:0%; background:#16a34a;"></div></div>
+              </div>
+              <div>
+                <div class="stat-bar-label"><span>Abonnements expirés</span><strong id="pct-expired">0%</strong></div>
+                <div class="stat-track"><div id="bar-expired" class="stat-fill" style="width:0%; background:#d97706;"></div></div>
+              </div>
+              <div>
+                <div class="stat-bar-label"><span>Comptes bloqués / Non payés</span><strong id="pct-blocked">0%</strong></div>
+                <div class="stat-track"><div id="bar-blocked" class="stat-fill" style="width:0%; background:#dc2626;"></div></div>
+              </div>
+            </div>
           </div>
         </div>
 
+        <!-- COLONNE DROITE : ESPACE RÉSERVÉ AJOUT NOUVEL ÉTUDIANT -->
         <div>
-          <div class="card">
-            <h3 style="font-size:0.98rem; margin-bottom:12px;">Actions rapides</h3>
-            <div class="quick-actions">
-              <button id="qa-activate-selected" class="btn-green qa-btn" type="button">
-                <i class="fa-solid fa-plus"></i> Activer un abonnement
+          <div class="card" style="border-color:#0284c7;">
+            <h3 style="font-size:1rem; margin-bottom:6px; color:#38bdf8;">
+              <i class="fa-solid fa-user-plus"></i> Espace réservé : Nouvel étudiant
+            </h3>
+            <p style="font-size:0.8rem; color:#94a3b8; margin-bottom:14px;">
+              Ajoutez manuellement un nouvel étudiant et définissez son forfait initial pour lui autoriser l'accès à MedX.
+            </p>
+
+            <form id="add-student-form">
+              <label for="new-st-name">Nom complet de l'étudiant</label>
+              <input id="new-st-name" type="text" placeholder="Ex: Rakotonirina Fitia" required />
+
+              <label for="new-st-email">Adresse Gmail</label>
+              <input id="new-st-email" type="email" placeholder="fitia.medx@gmail.com" required />
+
+              <label for="new-st-plan">Forfait initial</label>
+              <select id="new-st-plan" style="margin-bottom:14px;">
+                <option value="0">En attente de paiement (Bloqué)</option>
+                <option value="7">7 jours (Actif)</option>
+                <option value="30" selected>30 jours (Actif)</option>
+                <option value="90">90 jours (Actif)</option>
+                <option value="365">365 jours (Actif)</option>
+              </select>
+
+              <button class="btn-green" style="width:100%; padding:11px;" type="submit">
+                <i class="fa-solid fa-plus"></i> Ajouter l'étudiant à MedX
               </button>
-              <button id="qa-block-selected" class="btn-red qa-btn" type="button">
-                <i class="fa-solid fa-ban"></i> Bloquer un utilisateur
-              </button>
-              <button id="qa-filter-active" class="btn-blue qa-btn" type="button">
-                <i class="fa-solid fa-calendar-days"></i> Gérer les abonnements
-              </button>
-              <button id="qa-filter-expired" class="qa-amber qa-btn" type="button">
-                <i class="fa-solid fa-clock-rotate-left"></i> Voir les expirés
-              </button>
-            </div>
+            </form>
           </div>
 
-          <div class="mobile-preview-card">
-            <span style="font-size:0.78rem; color:#94a3b8; font-weight:700;">Aperçu côté étudiant</span>
-            <div class="phone-frame">
-              <div style="font-weight:800; color:#38bdf8; font-size:0.9rem;">
-                <i class="fa-solid fa-stethoscope"></i> MedX
-              </div>
-              <div class="suspended-box">
-                <h4><i class="fa-solid fa-lock"></i> Accès suspendu</h4>
-                <p>Votre abonnement est expiré ou votre compte est bloqué.</p>
-              </div>
-              <button class="btn-blue" type="button" style="padding:8px; font-size:0.78rem;" disabled>
-                Contacter l'administrateur
-              </button>
-            </div>
+          <div class="card">
+            <h4 style="font-size:0.9rem; margin-bottom:8px;"><i class="fa-solid fa-link" style="color:#38bdf8;"></i> État de la liaison MedX</h4>
+            <p style="font-size:0.8rem; color:#94a3b8; line-height:1.45;">
+              Tout étudiant marqué <strong>Bloqué</strong> ou <strong>Expiré</strong> ici est automatiquement bloqué à l'ouverture de <strong>MedX</strong> tant que vous n'avez pas validé son paiement.
+            </p>
           </div>
         </div>
       </div>
@@ -523,24 +494,40 @@
       getFirestore,
       collection,
       doc,
-      getDoc,
+      setDoc,
+      getDocs,
       updateDoc,
-      onSnapshot,
-      query,
-      where
+      deleteDoc,
+      onSnapshot
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // =====================================================================
-    // COLLEZ ICI LES CLÉS DE VOTRE APPLICATION / PROJET FIREBASE
-    // =====================================================================
+    // =========================================================================
+    // 1. CLÉS FIREBASE PARTAGÉES ENTRE MEDX ADMIN ET L'APPLICATION MEDX
+    // =========================================================================
     const firebaseConfig = {
-      apiKey: "VOTRE_CLE_API_APPLICATION",
+      apiKey: "VOTRE_CLE_API_FIREBASE",
       authDomain: "VOTRE_PROJET.firebaseapp.com",
       projectId: "VOTRE_PROJET_ID",
       storageBucket: "VOTRE_PROJET.appspot.com",
       messagingSenderId: "VOTRE_SENDER_ID",
       appId: "VOTRE_APP_ID"
     };
+
+    const ADMIN_EMAIL = "rabherilala@gmail.com";
+
+    // Liste initiale des étudiants MedX avec leurs Gmail
+    const INITIAL_MEDX_STUDENTS = [
+      { id: "MX001", fullName: "RABIBISOA Herilala", email: "rabibisoa.herilala@gmail.com", planDays: 365, daysOffset: 365, blocked: false },
+      { id: "MX002", fullName: "ANDRIANINA Tsiry", email: "tsiry.andrianina@gmail.com", planDays: 30, daysOffset: 24, blocked: false },
+      { id: "MX003", fullName: "RAKOTOARISOA Mialy", email: "mialy.rakotoarisoa@gmail.com", planDays: 90, daysOffset: 75, blocked: false },
+      { id: "MX004", fullName: "RASOANIRINA Nirina", email: "nirina.rasoanirina@gmail.com", planDays: 30, daysOffset: 18, blocked: false },
+      { id: "MX005", fullName: "RANDRIAMANANA Koloina", email: "koloina.randria@gmail.com", planDays: 30, daysOffset: -4, blocked: false },
+      { id: "MX006", fullName: "RAZAFINDRAKOTO Andry", email: "andry.razafindrakoto@gmail.com", planDays: 7, daysOffset: 5, blocked: false },
+      { id: "MX007", fullName: "RAHARISON Feno", email: "feno.raharison@gmail.com", planDays: 0, daysOffset: -1, blocked: true },
+      { id: "MX008", fullName: "RAMANANTSOA Vola", email: "vola.ramanantsoa@gmail.com", planDays: 90, daysOffset: 62, blocked: false },
+      { id: "MX009", fullName: "RATSIMBAZAFY Hery", email: "hery.ratsimbazafy@gmail.com", planDays: 30, daysOffset: -10, blocked: false },
+      { id: "MX010", fullName: "RAJAONARIVELO Sitraka", email: "sitraka.rajaona@gmail.com", planDays: 0, daysOffset: -1, blocked: true }
+    ];
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -556,41 +543,69 @@
     const statusFilter = document.getElementById("status-filter");
 
     let allStudents = [];
-    let selectedUid = null;
     let unsubscribeStudents = null;
 
-    function showToast(message) {
-      dashToast.textContent = message;
+    function showToast(msg) {
+      dashToast.textContent = msg;
       dashToast.classList.remove("hidden");
       setTimeout(() => dashToast.classList.add("hidden"), 3200);
     }
 
-    function computeStudentStatus(st) {
-      if (st.blocked === true || st.subscriptionActive !== true) {
-        return "bloque";
-      }
-      if (st.expiresAt && new Date(st.expiresAt).getTime() <= Date.now()) {
-        return "expire";
-      }
+    function computeStatus(st) {
+      if (st.blocked === true || st.subscriptionActive !== true) return "bloque";
+      if (!st.expiresAt || new Date(st.expiresAt).getTime() <= Date.now()) return "expire";
       return "actif";
     }
 
+    async function seedInitialStudentsIfEmpty(force = false) {
+      const colRef = collection(db, "medx_students");
+      const snap = await getDocs(colRef);
+      if (!force && !snap.empty) return;
+
+      for (const st of INITIAL_MEDX_STUDENTS) {
+        const expDate = new Date(Date.now() + st.daysOffset * 24 * 60 * 60 * 1000).toISOString();
+        await setDoc(doc(db, "medx_students", st.id), {
+          studentCode: st.id,
+          fullName: st.fullName,
+          email: st.email.toLowerCase(),
+          subscriptionActive: !st.blocked && st.daysOffset > 0,
+          blocked: st.blocked,
+          planDays: st.planDays,
+          expiresAt: st.planDays > 0 ? expDate : null,
+          updatedAt: new Date().toISOString()
+        });
+      }
+      if (force) showToast("Liste des étudiants MedX initialisée avec succès.");
+    }
+
     function renderStats(students) {
+      const total = students.length;
       let active = 0;
       let expired = 0;
       let blocked = 0;
 
       students.forEach((st) => {
-        const status = computeStudentStatus(st);
-        if (status === "actif") active++;
-        else if (status === "expire") expired++;
+        const s = computeStatus(st);
+        if (s === "actif") active++;
+        else if (s === "expire") expired++;
         else blocked++;
       });
 
-      document.getElementById("kpi-total").textContent = students.length;
+      document.getElementById("kpi-total").textContent = total;
       document.getElementById("kpi-active").textContent = active;
       document.getElementById("kpi-expired").textContent = expired;
       document.getElementById("kpi-blocked").textContent = blocked;
+
+      const pAct = total ? Math.round((active / total) * 100) : 0;
+      const pExp = total ? Math.round((expired / total) * 100) : 0;
+      const pBlk = total ? Math.round((blocked / total) * 100) : 0;
+
+      document.getElementById("pct-active").textContent = pAct + "%";
+      document.getElementById("bar-active").style.width = pAct + "%";
+      document.getElementById("pct-expired").textContent = pExp + "%";
+      document.getElementById("bar-expired").style.width = pExp + "%";
+      document.getElementById("pct-blocked").textContent = pBlk + "%";
+      document.getElementById("bar-blocked").style.width = pBlk + "%";
     }
 
     function renderTable() {
@@ -598,42 +613,33 @@
       const filterVal = statusFilter.value;
 
       const filtered = allStudents.filter((st) => {
-        const status = computeStudentStatus(st);
-        const matchesStatus = filterVal === "all" || status === filterVal;
-        const matchesText =
+        const s = computeStatus(st);
+        const matchStatus = filterVal === "all" || s === filterVal;
+        const matchSearch =
           !term ||
           (st.fullName && st.fullName.toLowerCase().includes(term)) ||
-          (st.email && st.email.toLowerCase().includes(term));
-        return matchesStatus && matchesText;
+          (st.email && st.email.toLowerCase().includes(term)) ||
+          (st.studentCode && st.studentCode.toLowerCase().includes(term));
+        return matchStatus && matchSearch;
       });
 
       tbody.innerHTML = "";
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5">Aucun étudiant trouvé.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7">Aucun étudiant correspondant.</td></tr>`;
         return;
       }
 
-      if (!selectedUid && filtered[0]) {
-        selectedUid = filtered[0].id;
-      }
-
       filtered.forEach((st) => {
-        const status = computeStudentStatus(st);
-        const badgeClass =
-          status === "actif" ? "st-actif" : status === "expire" ? "st-expire" : "st-bloque";
-        const badgeLabel =
-          status === "actif" ? "Actif" : status === "expire" ? "Expiré" : "Bloqué";
-        const expText = st.expiresAt
-          ? new Date(st.expiresAt).toLocaleDateString("fr-FR")
-          : "—";
+        const s = computeStatus(st);
+        const badgeClass = s === "actif" ? "st-actif" : (s === "expire" ? "st-expire" : "st-bloque");
+        const badgeLabel = s === "actif" ? "Actif" : (s === "expire" ? "Expiré" : "Bloqué");
+        const expText = st.expiresAt ? new Date(st.expiresAt).toLocaleDateString("fr-FR") : "Non payé";
 
         const tr = document.createElement("tr");
-        tr.style.background = st.id === selectedUid ? "rgba(56, 189, 248, 0.08)" : "";
         tr.innerHTML = `
-          <td style="cursor:pointer;" data-select="${st.id}">
-            <div style="font-weight:700; color:#fff;">${st.fullName || "Étudiant MedX"}</div>
-            <div style="font-size:0.76rem; color:#94a3b8;">${st.email || ""}</div>
-          </td>
+          <td><strong>${st.studentCode || st.id}</strong></td>
+          <td>${st.fullName}</td>
+          <td><span style="color:#93c5fd;">${st.email}</span></td>
           <td><span class="status-badge ${badgeClass}">${badgeLabel}</span></td>
           <td>
             <select id="days-${st.id}" class="days-select">
@@ -646,11 +652,14 @@
           <td>${expText}</td>
           <td>
             <div class="row-actions">
-              <button class="btn-green" data-action="activate" data-uid="${st.id}" type="button">
+              <button class="btn-green" style="padding:6px 9px; font-size:0.76rem;" data-act="activate" data-id="${st.id}" type="button">
                 <i class="fa-solid fa-check"></i> Activer
               </button>
-              <button class="btn-red" data-action="suspend" data-uid="${st.id}" type="button">
-                <i class="fa-solid fa-ban"></i> Suspendre
+              <button class="btn-red" style="padding:6px 9px; font-size:0.76rem;" data-act="block" data-id="${st.id}" type="button">
+                <i class="fa-solid fa-ban"></i> Bloquer
+              </button>
+              <button class="btn-slate" style="padding:6px 8px; font-size:0.76rem;" data-act="delete" data-id="${st.id}" title="Supprimer" type="button">
+                <i class="fa-solid fa-trash"></i>
               </button>
             </div>
           </td>
@@ -659,67 +668,72 @@
       });
     }
 
-    async function activateStudentSubscription(uid) {
-      const daysSelect = document.getElementById("days-" + uid);
-      const days = daysSelect ? Number(daysSelect.value) : 30;
-      const expiresAt = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
+    // Actions Activer / Bloquer / Supprimer
+    tbody.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-act]");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const act = btn.dataset.act;
 
-      await updateDoc(doc(db, "users", uid), {
-        subscriptionActive: true,
-        blocked: false,
-        planDays: days,
+      if (act === "activate") {
+        const days = Number(document.getElementById("days-" + id).value || 30);
+        const expiresAt = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
+        await updateDoc(doc(db, "medx_students", id), {
+          subscriptionActive: true,
+          blocked: false,
+          planDays: days,
+          expiresAt: expiresAt,
+          updatedAt: new Date().toISOString()
+        });
+        showToast(`Accès MedX activé (${days} jours) pour ${id}.`);
+      } else if (act === "block") {
+        await updateDoc(doc(db, "medx_students", id), {
+          subscriptionActive: false,
+          blocked: true,
+          updatedAt: new Date().toISOString()
+        });
+        showToast(`Étudiant ${id} bloqué : accès coupé dans MedX.`);
+      } else if (act === "delete") {
+        await deleteDoc(doc(db, "medx_students", id));
+        showToast(`Étudiant ${id} supprimé.`);
+      }
+    });
+
+    // Espace réservé : Ajout d'un nouvel étudiant
+    document.getElementById("add-student-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("new-st-name").value.trim();
+      const email = document.getElementById("new-st-email").value.trim().toLowerCase();
+      const planDays = Number(document.getElementById("new-st-plan").value);
+
+      if (!email.endsWith("@gmail.com")) {
+        alert("Veuillez saisir une adresse @gmail.com valide.");
+        return;
+      }
+
+      const nextNumber = allStudents.length + 1;
+      const code = "MX" + String(nextNumber).padStart(3, "0");
+      const isPaid = planDays > 0;
+      const expiresAt = isPaid
+        ? new Date(Date.now() + planDays * 24 * 60 * 60 * 1000).toISOString()
+        : null;
+
+      await setDoc(doc(db, "medx_students", code), {
+        studentCode: code,
+        fullName: name,
+        email: email,
+        subscriptionActive: isPaid,
+        blocked: !isPaid,
+        planDays: planDays,
         expiresAt: expiresAt,
         updatedAt: new Date().toISOString()
       });
-      showToast(`Abonnement activé pour ${days} jours.`);
-    }
 
-    async function suspendStudent(uid) {
-      await updateDoc(doc(db, "users", uid), {
-        subscriptionActive: false,
-        blocked: true,
-        updatedAt: new Date().toISOString()
-      });
-      showToast("Utilisateur suspendu : accès bloqué dans MedX.");
-    }
-
-    tbody.addEventListener("click", async (e) => {
-      const selectCell = e.target.closest("[data-select]");
-      if (selectCell) {
-        selectedUid = selectCell.dataset.select;
-        renderTable();
-      }
-
-      const btn = e.target.closest("button[data-action]");
-      if (!btn) return;
-      const uid = btn.dataset.uid;
-      selectedUid = uid;
-
-      if (btn.dataset.action === "activate") {
-        await activateStudentSubscription(uid);
-      } else if (btn.dataset.action === "suspend") {
-        await suspendStudent(uid);
-      }
+      document.getElementById("add-student-form").reset();
+      showToast(`Nouvel étudiant ${name} (${code}) ajouté à MedX.`);
     });
 
-    // Actions rapides
-    document.getElementById("qa-activate-selected").addEventListener("click", async () => {
-      if (!selectedUid) return;
-      await activateStudentSubscription(selectedUid);
-    });
-    document.getElementById("qa-block-selected").addEventListener("click", async () => {
-      if (!selectedUid) return;
-      await suspendStudent(selectedUid);
-    });
-    document.getElementById("qa-filter-active").addEventListener("click", () => {
-      statusFilter.value = "actif";
-      renderTable();
-    });
-    document.getElementById("qa-filter-expired").addEventListener("click", () => {
-      statusFilter.value = "expire";
-      renderTable();
-    });
-
+    document.getElementById("seed-demo-btn").addEventListener("click", () => seedInitialStudentsIfEmpty(true));
     searchInput.addEventListener("input", renderTable);
     statusFilter.addEventListener("change", renderTable);
 
@@ -732,7 +746,7 @@
       });
     });
 
-    // Connexion Administrateur
+    // Connexion Administrateur uniquement
     document.getElementById("admin-login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       loginError.classList.add("hidden");
@@ -740,16 +754,16 @@
       const email = document.getElementById("admin-email").value.trim().toLowerCase();
       const password = document.getElementById("admin-password").value;
 
+      if (email !== ADMIN_EMAIL) {
+        loginError.textContent = "Accès refusé : seul rabherilala@gmail.com peut administrer MedX.";
+        loginError.classList.remove("hidden");
+        return;
+      }
+
       try {
-        const cred = await signInWithEmailAndPassword(auth, email, password);
-        const snap = await getDoc(doc(db, "users", cred.user.uid));
-        if (!snap.exists() || snap.data().role !== "admin") {
-          await signOut(auth);
-          loginError.textContent = "Ce compte n'a pas le rôle administrateur ('admin').";
-          loginError.classList.remove("hidden");
-        }
+        await signInWithEmailAndPassword(auth, email, password);
       } catch (err) {
-        loginError.textContent = "Identifiants administrateur incorrects.";
+        loginError.textContent = "Mot de passe administrateur incorrect.";
         loginError.classList.remove("hidden");
       }
     });
@@ -761,32 +775,31 @@
     document.getElementById("top-logout-btn").addEventListener("click", logoutAdmin);
     document.getElementById("side-logout-btn").addEventListener("click", logoutAdmin);
 
-    function startStudentsListener() {
-      const q = query(collection(db, "users"), where("role", "==", "student"));
-      unsubscribeStudents = onSnapshot(q, (snapshot) => {
+    function startStudentsSync() {
+      unsubscribeStudents = onSnapshot(collection(db, "medx_students"), (snap) => {
         allStudents = [];
-        snapshot.forEach((d) => allStudents.push({ id: d.id, ...d.data() }));
+        snap.forEach((d) => allStudents.push({ id: d.id, ...d.data() }));
+        allStudents.sort((a, b) => (a.studentCode || a.id).localeCompare(b.studentCode || b.id));
         renderStats(allStudents);
         renderTable();
       });
     }
 
     onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        const snap = await getDoc(doc(db, "users", user.uid));
-        if (snap.exists() && snap.data().role === "admin") {
-          loginView.classList.add("hidden");
-          dashView.classList.remove("hidden");
-          headerControls.classList.remove("hidden");
-          document.getElementById("admin-email-label").textContent = user.email;
-          startStudentsListener();
-          return;
-        }
+      if (user && (user.email || "").toLowerCase() === ADMIN_EMAIL) {
+        loginView.classList.add("hidden");
+        dashView.classList.remove("hidden");
+        headerControls.classList.remove("hidden");
+        document.getElementById("admin-email-label").textContent = user.email;
+        await seedInitialStudentsIfEmpty(false);
+        startStudentsSync();
+      } else {
+        if (user) await signOut(auth);
+        if (unsubscribeStudents) unsubscribeStudents();
+        dashView.classList.add("hidden");
+        headerControls.classList.add("hidden");
+        loginView.classList.remove("hidden");
       }
-      if (unsubscribeStudents) unsubscribeStudents();
-      dashView.classList.add("hidden");
-      headerControls.classList.add("hidden");
-      loginView.classList.remove("hidden");
     });
   </script>
 </body>
