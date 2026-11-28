@@ -3,186 +3,538 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Accès Utilisateur & Contrôle d'Abonnement</title>
+  <title>MedX Admin — Contrôle des Utilisateurs & Abonnements</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      background: #f1f5f9;
-      color: #0f172a;
-      display: flex;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background: #071326;
+      color: #f8fafc;
       min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+
+    /* Top Banner MedX */
+    .top-brand-bar {
+      background: linear-gradient(90deg, #071a38 0%, #0b2c5d 50%, #071a38 100%);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-logo span.x { color: #ffffff; }
+    .admin-pill {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand-tagline {
+      font-size: 0.82rem;
+      color: #bae6fd;
+    }
+
+    /* Connexion Admin */
+    .login-container {
+      min-height: calc(100vh - 60px);
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 20px;
+      background: radial-gradient(circle at top, #0f2952 0%, #071326 70%);
     }
-    .card {
+    .login-box {
       width: 100%;
       max-width: 420px;
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      background: #0f1f38;
+      border: 1px solid #1e3a66;
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
     }
-    h1, h2 { margin-top: 0; font-size: 1.35rem; }
-    p.subtitle { color: #475569; font-size: 0.92rem; margin-bottom: 20px; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 18px; }
-    .tab-btn {
-      flex: 1;
-      padding: 10px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .tab-btn.active {
-      background: #0f172a;
+    .login-box h1 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
       color: #ffffff;
-      border-color: #0f172a;
     }
-    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
-    input {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      margin-bottom: 14px;
-      font-size: 0.95rem;
+    .login-box p {
+      font-size: 0.86rem;
+      color: #94a3b8;
+      margin-bottom: 20px;
     }
-    button.primary {
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    input, select {
       width: 100%;
-      padding: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid #284675;
+      background: #091528;
+      color: #f8fafc;
+      font-size: 0.9rem;
+    }
+    input { margin-bottom: 14px; }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+
+    /* Boutons */
+    button {
       border: none;
-      border-radius: 8px;
-      background: #2563eb;
-      color: #ffffff;
-      font-size: 0.98rem;
-      font-weight: 600;
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-weight: 700;
+      font-size: 0.84rem;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s ease;
     }
-    button.primary:hover { background: #1d4ed8; }
-    button.secondary {
+    button:hover { opacity: 0.92; }
+    .btn-blue { background: #0284c7; color: #fff; width: 100%; padding: 11px; font-size: 0.92rem; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-slate { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+
+    /* Layout Dashboard */
+    .dashboard-shell {
+      display: flex;
+      min-height: calc(100vh - 60px);
+    }
+    .sidebar {
+      width: 230px;
+      background: #0b182e;
+      border-right: 1px solid #1b3259;
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .nav-btn {
       width: 100%;
-      padding: 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      background: #ffffff;
-      color: #0f172a;
+      justify-content: flex-start;
+      background: transparent;
+      color: #94a3b8;
+      padding: 11px 12px;
+      border-radius: 10px;
       font-weight: 600;
-      cursor: pointer;
+    }
+    .nav-btn.active, .nav-btn:hover {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .main-panel {
+      flex: 1;
+      padding: 20px;
+      background: #0d1b32;
+      overflow-x: hidden;
+    }
+    .welcome-strip {
+      background: #122544;
+      border: 1px solid #1f3d6e;
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .welcome-user { display: flex; align-items: center; gap: 12px; }
+    .avatar-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+    .online-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: #4ade80;
+      font-weight: 700;
+    }
+    .online-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    /* 4 Cartes KPI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      border-radius: 12px;
+      padding: 16px;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+    .kpi-total { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .kpi-active { background: linear-gradient(135deg, #16a34a, #15803d); }
+    .kpi-expired { background: linear-gradient(135deg, #d97706, #b45309); }
+    .kpi-blocked { background: linear-gradient(135deg, #dc2626, #b91c1c); }
+    .kpi-top { display: flex; align-items: center; gap: 10px; }
+    .kpi-num { font-size: 1.65rem; font-weight: 900; line-height: 1.1; }
+    .kpi-label { font-size: 0.82rem; opacity: 0.95; margin-top: 2px; }
+
+    /* Grille Principale : Table + Actions Rapides */
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .content-grid { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+    }
+    .card {
+      background: #122544;
+      border: 1px solid #1f3d6e;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .toolbar-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .toolbar-row input { flex: 1; min-width: 180px; margin-bottom: 0; }
+    .toolbar-row select { width: 170px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid #1e3a66;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+    th {
+      color: #93c5fd;
+      font-weight: 700;
+      background: #0d1c35;
+    }
+    .status-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-block;
+    }
+    .st-actif { background: rgba(74, 222, 128, 0.18); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.4); }
+    .st-expire { background: rgba(251, 191, 36, 0.18); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.4); }
+    .st-bloque { background: rgba(248, 113, 113, 0.18); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.4); }
+    .row-actions { display: flex; gap: 6px; align-items: center; }
+    .days-select { width: auto; padding: 6px 8px; font-size: 0.78rem; }
+
+    /* Actions rapides */
+    .quick-actions { display: flex; flex-direction: column; gap: 10px; }
+    .qa-btn { width: 100%; justify-content: flex-start; padding: 11px 13px; font-size: 0.86rem; }
+    .qa-amber { background: #d97706; color: #fff; }
+
+    /* Aperçu Mobile Accès Suspendu */
+    .mobile-preview-card {
+      margin-top: 16px;
+      background: #0b182e;
+      border: 1px solid #1f3d6e;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .phone-frame {
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      border-radius: 18px;
+      padding: 14px;
       margin-top: 10px;
     }
-    .alert {
+    .suspended-box {
+      background: #fee2e2;
+      color: #991b1b;
+      border-radius: 10px;
       padding: 12px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      margin-bottom: 14px;
-      display: none;
+      margin: 10px 0;
     }
-    .alert.error { background: #fee2e2; color: #991b1b; display: block; }
-    .alert.success { background: #dcfce7; color: #166534; display: block; }
-    .alert.warning { background: #fef3c7; color: #92400e; display: block; }
-    .hidden { display: none; }
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      background: #dcfce7;
-      color: #166534;
+    .suspended-box h4 { font-size: 0.95rem; margin-bottom: 4px; }
+    .suspended-box p { font-size: 0.76rem; }
+
+    .alert {
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.84rem;
       margin-bottom: 12px;
     }
+    .alert-err { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid #ef4444; }
+    .alert-ok { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid #22c55e; }
   </style>
 </head>
 <body>
 
-  <!-- ÉCRAN 1 : INSCRIPTION / CONNEXION -->
-  <div id="auth-screen" class="card">
-    <h1>Espace Membre</h1>
-    <p class="subtitle">Connectez-vous ou créez un compte avec votre adresse Gmail et un mot de passe.</p>
-
-    <div class="tabs">
-      <button id="tab-login" class="tab-btn active" type="button">Connexion</button>
-      <button id="tab-register" class="tab-btn" type="button">Inscription</button>
+  <!-- EN-TÊTE MEDX ADMIN -->
+  <div class="top-brand-bar">
+    <div class="brand-left">
+      <div class="brand-logo">
+        <i class="fa-solid fa-stethoscope"></i>
+        <span>Med<span class="x">X</span></span>
+      </div>
+      <div class="admin-pill"><i class="fa-solid fa-crown"></i> MedX Admin</div>
+      <span class="brand-tagline">Gérez vos utilisateurs, abonnements et accès en toute simplicité !</span>
     </div>
-
-    <div id="auth-message" class="alert"></div>
-
-    <!-- Formulaire Connexion -->
-    <form id="login-form">
-      <label for="login-email">Adresse Gmail</label>
-      <input id="login-email" type="email" placeholder="exemple@gmail.com" required />
-
-      <label for="login-password">Mot de passe</label>
-      <input id="login-password" type="password" placeholder="Votre mot de passe" required />
-
-      <button class="primary" type="submit">Se connecter</button>
-    </form>
-
-    <!-- Formulaire Inscription -->
-    <form id="register-form" class="hidden">
-      <label for="reg-email">Adresse Gmail</label>
-      <input id="reg-email" type="email" placeholder="exemple@gmail.com" required />
-
-      <label for="reg-password">Mot de passe (min. 6 caractères)</label>
-      <input id="reg-password" type="password" minlength="6" placeholder="Créer un mot de passe" required />
-
-      <button class="primary" type="submit">Créer mon compte</button>
-    </form>
+    <div id="header-admin-controls" class="hidden" style="display:flex; align-items:center; gap:10px;">
+      <span id="admin-email-label" style="font-size:0.82rem; color:#cbd5e1;"></span>
+      <button id="top-logout-btn" class="btn-slate" type="button">
+        <i class="fa-solid fa-right-from-bracket"></i> Déconnexion
+      </button>
+    </div>
   </div>
 
-  <!-- ÉCRAN 2 : ABONNEMENT ÉPUISÉ / ACCÈS BLOQUÉ -->
-  <div id="blocked-screen" class="card hidden">
-    <h2>Accès suspendu</h2>
-    <div id="blocked-reason" class="alert warning">
-      Votre abonnement est épuisé ou votre compte a été désactivé.
+  <!-- 1. CONNEXION RÉSERVÉE À L'ADMINISTRATEUR -->
+  <div id="admin-login-view" class="login-container">
+    <div class="login-box">
+      <h1>Connexion Administrateur</h1>
+      <p>Accès réservé à l'administrateur de MedX pour contrôler les étudiants et leurs abonnements.</p>
+      <div id="login-error" class="alert alert-err hidden"></div>
+      <form id="admin-login-form">
+        <label for="admin-email">Email Administrateur</label>
+        <input id="admin-email" type="email" placeholder="admin@gmail.com" required />
+
+        <label for="admin-password">Mot de passe</label>
+        <input id="admin-password" type="password" placeholder="Mot de passe administrateur" required />
+
+        <button class="btn-blue" type="submit">
+          <i class="fa-solid fa-lock-open"></i> Se connecter à MedX Admin
+        </button>
+      </form>
     </div>
-    <p class="subtitle">
-      Compte : <strong id="blocked-email"></strong><br />
-      Veuillez renouveler votre abonnement auprès de l'administrateur pour retrouver l'accès à l'application.
-    </p>
-    <button id="logout-blocked-btn" class="secondary" type="button">Se déconnecter</button>
   </div>
 
-  <!-- ÉCRAN 3 : APPLICATION AUTORISÉE -->
-  <div id="app-screen" class="card hidden">
-    <span class="badge">Abonnement actif</span>
-    <h2>Bienvenue dans l'application</h2>
-    <p class="subtitle">
-      Connecté en tant que : <strong id="user-email"></strong><br />
-      Expiration : <strong id="user-expiry"></strong>
-    </p>
+  <!-- 2. TABLEAU DE BORD MEDX ADMIN -->
+  <div id="admin-dashboard-view" class="dashboard-shell hidden">
+    <aside class="sidebar">
+      <ul class="nav-list">
+        <li><button class="nav-btn active" data-filter="all" type="button"><i class="fa-solid fa-house"></i> Tableau de bord</button></li>
+        <li><button class="nav-btn" data-filter="all" type="button"><i class="fa-solid fa-users"></i> Utilisateurs</button></li>
+        <li><button class="nav-btn" data-filter="actif" type="button"><i class="fa-solid fa-calendar-check"></i> Abonnements actifs</button></li>
+        <li><button class="nav-btn" data-filter="expire" type="button"><i class="fa-solid fa-clock"></i> Expirés</button></li>
+        <li><button class="nav-btn" data-filter="bloque" type="button"><i class="fa-solid fa-ban"></i> Blocages</button></li>
+      </ul>
+      <button id="side-logout-btn" class="btn-slate" type="button">
+        <i class="fa-solid fa-right-from-bracket"></i> Déconnexion
+      </button>
+    </aside>
 
-    <!-- Placez ici le contenu principal de votre application -->
-    <div id="main-app-content">
-      <p>Le contenu de votre application est accessible ici.</p>
-    </div>
+    <main class="main-panel">
+      <div id="dash-toast" class="alert alert-ok hidden"></div>
 
-    <button id="logout-app-btn" class="secondary" type="button">Se déconnecter</button>
+      <div class="welcome-strip">
+        <div class="welcome-user">
+          <div class="avatar-circle"><i class="fa-solid fa-user-shield"></i></div>
+          <div>
+            <h2 style="font-size:1.05rem;">Bonjour, Admin !</h2>
+            <p style="font-size:0.8rem; color:#94a3b8;">Contrôle en temps réel des accès étudiants MedX</p>
+          </div>
+        </div>
+        <span class="online-dot">En ligne</span>
+      </div>
+
+      <!-- STATISTIQUES -->
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-total">
+          <div class="kpi-top">
+            <i class="fa-solid fa-users" style="font-size:1.4rem;"></i>
+            <div>
+              <div id="kpi-total" class="kpi-num">0</div>
+              <div class="kpi-label">Utilisateurs totaux</div>
+            </div>
+          </div>
+        </div>
+        <div class="kpi-card kpi-active">
+          <div class="kpi-top">
+            <i class="fa-solid fa-circle-check" style="font-size:1.4rem;"></i>
+            <div>
+              <div id="kpi-active" class="kpi-num">0</div>
+              <div class="kpi-label">Abonnements actifs</div>
+            </div>
+          </div>
+        </div>
+        <div class="kpi-card kpi-expired">
+          <div class="kpi-top">
+            <i class="fa-solid fa-hourglass-end" style="font-size:1.4rem;"></i>
+            <div>
+              <div id="kpi-expired" class="kpi-num">0</div>
+              <div class="kpi-label">Abonnements expirés</div>
+            </div>
+          </div>
+        </div>
+        <div class="kpi-card kpi-blocked">
+          <div class="kpi-top">
+            <i class="fa-solid fa-ban" style="font-size:1.4rem;"></i>
+            <div>
+              <div id="kpi-blocked" class="kpi-num">0</div>
+              <div class="kpi-label">Comptes bloqués</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LISTE DES ÉTUDIANTS + ACTIONS RAPIDES -->
+      <div class="content-grid">
+        <div class="card">
+          <div class="card-header-row">
+            <h3 style="font-size:1rem;"><i class="fa-solid fa-user-graduate"></i> Liste des étudiants</h3>
+          </div>
+
+          <div class="toolbar-row">
+            <input id="search-input" type="text" placeholder="Rechercher un étudiant ou Gmail..." />
+            <select id="status-filter">
+              <option value="all">Tous</option>
+              <option value="actif">Actif</option>
+              <option value="expire">Expiré</option>
+              <option value="bloque">Bloqué</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nom / Gmail</th>
+                  <th>Statut</th>
+                  <th>Durée</th>
+                  <th>Expiration</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="students-table-body">
+                <tr><td colspan="5">Chargement des étudiants...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3 style="font-size:0.98rem; margin-bottom:12px;">Actions rapides</h3>
+            <div class="quick-actions">
+              <button id="qa-activate-selected" class="btn-green qa-btn" type="button">
+                <i class="fa-solid fa-plus"></i> Activer un abonnement
+              </button>
+              <button id="qa-block-selected" class="btn-red qa-btn" type="button">
+                <i class="fa-solid fa-ban"></i> Bloquer un utilisateur
+              </button>
+              <button id="qa-filter-active" class="btn-blue qa-btn" type="button">
+                <i class="fa-solid fa-calendar-days"></i> Gérer les abonnements
+              </button>
+              <button id="qa-filter-expired" class="qa-amber qa-btn" type="button">
+                <i class="fa-solid fa-clock-rotate-left"></i> Voir les expirés
+              </button>
+            </div>
+          </div>
+
+          <div class="mobile-preview-card">
+            <span style="font-size:0.78rem; color:#94a3b8; font-weight:700;">Aperçu côté étudiant</span>
+            <div class="phone-frame">
+              <div style="font-weight:800; color:#38bdf8; font-size:0.9rem;">
+                <i class="fa-solid fa-stethoscope"></i> MedX
+              </div>
+              <div class="suspended-box">
+                <h4><i class="fa-solid fa-lock"></i> Accès suspendu</h4>
+                <p>Votre abonnement est expiré ou votre compte est bloqué.</p>
+              </div>
+              <button class="btn-blue" type="button" style="padding:8px; font-size:0.78rem;" disabled>
+                Contacter l'administrateur
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth,
-      createUserWithEmailAndPassword,
       signInWithEmailAndPassword,
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore,
+      collection,
       doc,
-      setDoc,
       getDoc,
-      serverTimestamp
+      updateDoc,
+      onSnapshot,
+      query,
+      where
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // 1. REMPLACEZ PAR LES CLÉS DE VOTRE PROJET FIREBASE
+    // =====================================================================
+    // COLLEZ ICI LES CLÉS DE VOTRE APPLICATION / PROJET FIREBASE
+    // =====================================================================
     const firebaseConfig = {
-      apiKey: "VOTRE_API_KEY",
+      apiKey: "VOTRE_CLE_API_APPLICATION",
       authDomain: "VOTRE_PROJET.firebaseapp.com",
       projectId: "VOTRE_PROJET_ID",
       storageBucket: "VOTRE_PROJET.appspot.com",
@@ -194,155 +546,248 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // Éléments UI
-    const authScreen = document.getElementById("auth-screen");
-    const blockedScreen = document.getElementById("blocked-screen");
-    const appScreen = document.getElementById("app-screen");
-    const authMessage = document.getElementById("auth-message");
+    const loginView = document.getElementById("admin-login-view");
+    const dashView = document.getElementById("admin-dashboard-view");
+    const headerControls = document.getElementById("header-admin-controls");
+    const loginError = document.getElementById("login-error");
+    const dashToast = document.getElementById("dash-toast");
+    const tbody = document.getElementById("students-table-body");
+    const searchInput = document.getElementById("search-input");
+    const statusFilter = document.getElementById("status-filter");
 
-    const tabLogin = document.getElementById("tab-login");
-    const tabRegister = document.getElementById("tab-register");
-    const loginForm = document.getElementById("login-form");
-    const registerForm = document.getElementById("register-form");
+    let allStudents = [];
+    let selectedUid = null;
+    let unsubscribeStudents = null;
 
-    function showMessage(text, type = "error") {
-      authMessage.textContent = text;
-      authMessage.className = `alert ${type}`;
+    function showToast(message) {
+      dashToast.textContent = message;
+      dashToast.classList.remove("hidden");
+      setTimeout(() => dashToast.classList.add("hidden"), 3200);
     }
 
-    function clearMessage() {
-      authMessage.textContent = "";
-      authMessage.className = "alert";
+    function computeStudentStatus(st) {
+      if (st.blocked === true || st.subscriptionActive !== true) {
+        return "bloque";
+      }
+      if (st.expiresAt && new Date(st.expiresAt).getTime() <= Date.now()) {
+        return "expire";
+      }
+      return "actif";
     }
 
-    function showScreen(screen) {
-      authScreen.classList.add("hidden");
-      blockedScreen.classList.add("hidden");
-      appScreen.classList.add("hidden");
-      screen.classList.remove("hidden");
+    function renderStats(students) {
+      let active = 0;
+      let expired = 0;
+      let blocked = 0;
+
+      students.forEach((st) => {
+        const status = computeStudentStatus(st);
+        if (status === "actif") active++;
+        else if (status === "expire") expired++;
+        else blocked++;
+      });
+
+      document.getElementById("kpi-total").textContent = students.length;
+      document.getElementById("kpi-active").textContent = active;
+      document.getElementById("kpi-expired").textContent = expired;
+      document.getElementById("kpi-blocked").textContent = blocked;
     }
 
-    function isGmailAddress(email) {
-      return email.trim().toLowerCase().endsWith("@gmail.com");
-    }
+    function renderTable() {
+      const term = searchInput.value.trim().toLowerCase();
+      const filterVal = statusFilter.value;
 
-    // Basculer entre Connexion et Inscription
-    tabLogin.addEventListener("click", () => {
-      tabLogin.classList.add("active");
-      tabRegister.classList.remove("active");
-      loginForm.classList.remove("hidden");
-      registerForm.classList.add("hidden");
-      clearMessage();
-    });
+      const filtered = allStudents.filter((st) => {
+        const status = computeStudentStatus(st);
+        const matchesStatus = filterVal === "all" || status === filterVal;
+        const matchesText =
+          !term ||
+          (st.fullName && st.fullName.toLowerCase().includes(term)) ||
+          (st.email && st.email.toLowerCase().includes(term));
+        return matchesStatus && matchesText;
+      });
 
-    tabRegister.addEventListener("click", () => {
-      tabRegister.classList.add("active");
-      tabLogin.classList.remove("active");
-      registerForm.classList.remove("hidden");
-      loginForm.classList.add("hidden");
-      clearMessage();
-    });
-
-    // Inscription utilisateur
-    registerForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      clearMessage();
-
-      const email = document.getElementById("reg-email").value.trim().toLowerCase();
-      const password = document.getElementById("reg-password").value;
-
-      if (!isGmailAddress(email)) {
-        showMessage("Veuillez utiliser une adresse @gmail.com valide.", "error");
+      tbody.innerHTML = "";
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5">Aucun étudiant trouvé.</td></tr>`;
         return;
       }
+
+      if (!selectedUid && filtered[0]) {
+        selectedUid = filtered[0].id;
+      }
+
+      filtered.forEach((st) => {
+        const status = computeStudentStatus(st);
+        const badgeClass =
+          status === "actif" ? "st-actif" : status === "expire" ? "st-expire" : "st-bloque";
+        const badgeLabel =
+          status === "actif" ? "Actif" : status === "expire" ? "Expiré" : "Bloqué";
+        const expText = st.expiresAt
+          ? new Date(st.expiresAt).toLocaleDateString("fr-FR")
+          : "—";
+
+        const tr = document.createElement("tr");
+        tr.style.background = st.id === selectedUid ? "rgba(56, 189, 248, 0.08)" : "";
+        tr.innerHTML = `
+          <td style="cursor:pointer;" data-select="${st.id}">
+            <div style="font-weight:700; color:#fff;">${st.fullName || "Étudiant MedX"}</div>
+            <div style="font-size:0.76rem; color:#94a3b8;">${st.email || ""}</div>
+          </td>
+          <td><span class="status-badge ${badgeClass}">${badgeLabel}</span></td>
+          <td>
+            <select id="days-${st.id}" class="days-select">
+              <option value="7" ${Number(st.planDays) === 7 ? "selected" : ""}>7 jours</option>
+              <option value="30" ${!st.planDays || Number(st.planDays) === 30 ? "selected" : ""}>30 jours</option>
+              <option value="90" ${Number(st.planDays) === 90 ? "selected" : ""}>90 jours</option>
+              <option value="365" ${Number(st.planDays) === 365 ? "selected" : ""}>365 jours</option>
+            </select>
+          </td>
+          <td>${expText}</td>
+          <td>
+            <div class="row-actions">
+              <button class="btn-green" data-action="activate" data-uid="${st.id}" type="button">
+                <i class="fa-solid fa-check"></i> Activer
+              </button>
+              <button class="btn-red" data-action="suspend" data-uid="${st.id}" type="button">
+                <i class="fa-solid fa-ban"></i> Suspendre
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function activateStudentSubscription(uid) {
+      const daysSelect = document.getElementById("days-" + uid);
+      const days = daysSelect ? Number(daysSelect.value) : 30;
+      const expiresAt = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
+
+      await updateDoc(doc(db, "users", uid), {
+        subscriptionActive: true,
+        blocked: false,
+        planDays: days,
+        expiresAt: expiresAt,
+        updatedAt: new Date().toISOString()
+      });
+      showToast(`Abonnement activé pour ${days} jours.`);
+    }
+
+    async function suspendStudent(uid) {
+      await updateDoc(doc(db, "users", uid), {
+        subscriptionActive: false,
+        blocked: true,
+        updatedAt: new Date().toISOString()
+      });
+      showToast("Utilisateur suspendu : accès bloqué dans MedX.");
+    }
+
+    tbody.addEventListener("click", async (e) => {
+      const selectCell = e.target.closest("[data-select]");
+      if (selectCell) {
+        selectedUid = selectCell.dataset.select;
+        renderTable();
+      }
+
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const uid = btn.dataset.uid;
+      selectedUid = uid;
+
+      if (btn.dataset.action === "activate") {
+        await activateStudentSubscription(uid);
+      } else if (btn.dataset.action === "suspend") {
+        await suspendStudent(uid);
+      }
+    });
+
+    // Actions rapides
+    document.getElementById("qa-activate-selected").addEventListener("click", async () => {
+      if (!selectedUid) return;
+      await activateStudentSubscription(selectedUid);
+    });
+    document.getElementById("qa-block-selected").addEventListener("click", async () => {
+      if (!selectedUid) return;
+      await suspendStudent(selectedUid);
+    });
+    document.getElementById("qa-filter-active").addEventListener("click", () => {
+      statusFilter.value = "actif";
+      renderTable();
+    });
+    document.getElementById("qa-filter-expired").addEventListener("click", () => {
+      statusFilter.value = "expire";
+      renderTable();
+    });
+
+    searchInput.addEventListener("input", renderTable);
+    statusFilter.addEventListener("change", renderTable);
+
+    document.querySelectorAll(".nav-btn[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        statusFilter.value = btn.dataset.filter;
+        renderTable();
+      });
+    });
+
+    // Connexion Administrateur
+    document.getElementById("admin-login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.classList.add("hidden");
+
+      const email = document.getElementById("admin-email").value.trim().toLowerCase();
+      const password = document.getElementById("admin-password").value;
 
       try {
-        const cred = await createUserWithEmailAndPassword(auth, email, password);
-        const uid = cred.user.uid;
-
-        // Par défaut : abonnement de 30 jours (ou mettez subscriptionActive: false si vous voulez valider manuellement chaque compte)
-        const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
-
-        await setDoc(doc(db, "users", uid), {
-          email: email,
-          subscriptionActive: true,
-          expiresAt: expiresAt.toISOString(),
-          createdAt: serverTimestamp()
-        });
-
-        showMessage("Compte créé avec succès.", "success");
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        const snap = await getDoc(doc(db, "users", cred.user.uid));
+        if (!snap.exists() || snap.data().role !== "admin") {
+          await signOut(auth);
+          loginError.textContent = "Ce compte n'a pas le rôle administrateur ('admin').";
+          loginError.classList.remove("hidden");
+        }
       } catch (err) {
-        showMessage("Erreur d'inscription : " + err.message, "error");
+        loginError.textContent = "Identifiants administrateur incorrects.";
+        loginError.classList.remove("hidden");
       }
     });
 
-    // Connexion utilisateur
-    loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      clearMessage();
+    async function logoutAdmin() {
+      if (unsubscribeStudents) unsubscribeStudents();
+      await signOut(auth);
+    }
+    document.getElementById("top-logout-btn").addEventListener("click", logoutAdmin);
+    document.getElementById("side-logout-btn").addEventListener("click", logoutAdmin);
 
-      const email = document.getElementById("login-email").value.trim().toLowerCase();
-      const password = document.getElementById("login-password").value;
-
-      if (!isGmailAddress(email)) {
-        showMessage("Veuillez utiliser une adresse @gmail.com.", "error");
-        return;
-      }
-
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-      } catch (err) {
-        showMessage("Identifiants incorrects ou compte inexistant.", "error");
-      }
-    });
-
-    // Vérification du statut d'abonnement dans Firestore
-    async function checkSubscriptionAndRender(user) {
-      const userDocRef = doc(db, "users", user.uid);
-      const snap = await getDoc(userDocRef);
-
-      if (!snap.exists()) {
-        document.getElementById("blocked-email").textContent = user.email;
-        document.getElementById("blocked-reason").textContent =
-          "Aucun profil d'abonnement trouvé pour ce compte.";
-        showScreen(blockedScreen);
-        return;
-      }
-
-      const data = snap.data();
-      const isManuallyActive = data.subscriptionActive === true;
-      const expiryDate = data.expiresAt ? new Date(data.expiresAt) : null;
-      const isNotExpired = expiryDate ? expiryDate.getTime() > Date.now() : true;
-
-      if (isManuallyActive && isNotExpired) {
-        document.getElementById("user-email").textContent = user.email;
-        document.getElementById("user-expiry").textContent = expiryDate
-          ? expiryDate.toLocaleDateString("fr-FR")
-          : "Illimité";
-        showScreen(appScreen);
-      } else {
-        document.getElementById("blocked-email").textContent = user.email;
-        document.getElementById("blocked-reason").textContent = !isManuallyActive
-          ? "Votre accès a été désactivé par l'administrateur."
-          : "Votre abonnement a expiré.";
-        showScreen(blockedScreen);
-      }
+    function startStudentsListener() {
+      const q = query(collection(db, "users"), where("role", "==", "student"));
+      unsubscribeStudents = onSnapshot(q, (snapshot) => {
+        allStudents = [];
+        snapshot.forEach((d) => allStudents.push({ id: d.id, ...d.data() }));
+        renderStats(allStudents);
+        renderTable();
+      });
     }
 
     onAuthStateChanged(auth, async (user) => {
       if (user) {
-        await checkSubscriptionAndRender(user);
-      } else {
-        showScreen(authScreen);
+        const snap = await getDoc(doc(db, "users", user.uid));
+        if (snap.exists() && snap.data().role === "admin") {
+          loginView.classList.add("hidden");
+          dashView.classList.remove("hidden");
+          headerControls.classList.remove("hidden");
+          document.getElementById("admin-email-label").textContent = user.email;
+          startStudentsListener();
+          return;
+        }
       }
+      if (unsubscribeStudents) unsubscribeStudents();
+      dashView.classList.add("hidden");
+      headerControls.classList.add("hidden");
+      loginView.classList.remove("hidden");
     });
-
-    // Déconnexion
-    async function handleLogout() {
-      await signOut(auth);
-    }
-    document.getElementById("logout-app-btn").addEventListener("click", handleLogout);
-    document.getElementById("logout-blocked-btn").addEventListener("click", handleLogout);
   </script>
 </body>
 </html>
